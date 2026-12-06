@@ -41,7 +41,22 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/') . '/storage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+        'categories' => [
+            'driver' => 'local',
+            'root' => public_path('categories'),
+            'url' => env('APP_URL') . '/categories',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+        'brands' => [
+            'driver' => 'local',
+            'root' => public_path('brands'),
+            'url' => env('APP_URL') . '/brands',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

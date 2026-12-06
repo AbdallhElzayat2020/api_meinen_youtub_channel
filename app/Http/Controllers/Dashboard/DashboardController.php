@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use App\Mail\AdminForgetPassword;
+use App\Models\Brand;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -18,6 +19,13 @@ use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+
+    public function dashboard()
+    {
+        $brandsCount = Brand::active()->count();
+        return view('dashboard', compact('brandsCount'));
+
+    }
 
     public function showLoginForm()
     {

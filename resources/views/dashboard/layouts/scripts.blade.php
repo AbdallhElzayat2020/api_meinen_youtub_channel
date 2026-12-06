@@ -26,3 +26,5 @@
 
 <!-- Page JS -->
 <script src="{{asset('assets/assets')}}/js/dashboards-analytics.js"></script>
+
+@stack('js')

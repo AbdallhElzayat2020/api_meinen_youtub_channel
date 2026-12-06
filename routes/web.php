@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Dashboard\BrandController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,8 +10,10 @@ Route::get('/', function () {
 });
 
 
+/* ========== Auth Routes with Custom Logic ========== */
 Route::controller(DashboardController::class)
     ->group(function () {
+
 
         // Handle Login with custom Login
         Route::get('admin-login', 'showLoginForm')
@@ -20,7 +23,6 @@ Route::controller(DashboardController::class)
             ->name('admin.login');
 
         // Forget Password Routes
-
         Route::get('admin-forgot-password', 'showForgetForm')
             ->name('admin-forgot-password.show-form');
 
@@ -35,10 +37,28 @@ Route::controller(DashboardController::class)
             ->name('admin.reset.password.update');
     });
 
+/* ========== Protected Routes  ========== */
 
-Route::get('/dashboard', function () {
-    return view('dashboard.pages.home');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth:web', 'verified', 'role:admin'])->group(function () {
+
+
+    // Dashboard Route
+    Route::get('/dashboard', [DashboardController::class, 'dashboard'])->name('dashboard');
+
+    // Brands Routes
+    Route::controller(BrandController::class)->name('brands.')->group(function () {
+
+        Route::get('/all-brands', 'index')->name('index');
+
+        Route::get('/create-brand', 'create')->name('create');
+        Route::post('/create-brand', 'store')->name('store');
+        Route::get('/edit-brand/{id}', 'edit')->name('edit');
+        Route::put('/edit-brand/{id}', 'update')->name('update');
+        Route::delete('/delete-brand/{id}', 'destroy')->name('destroy');
+
+    });
+});
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
