@@ -6,12 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Brands\CreateBrandRequest;
 use App\Http\Requests\Brands\UpdateBrandRequest;
 use App\Models\Brand;
+use App\Traits\UploadFileTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class BrandController extends Controller
 {
+
+    use UploadFileTrait;
+
     /**
      * Display a listing of the resource.
      */
@@ -38,12 +42,8 @@ class BrandController extends Controller
 
         $validatedData['slug'] = Str::slug($request->name);
 
-        if ($request->hasFile('logo')) {
-            $file = $request->file('logo');
-            $filename = Str::slug($request->name) . '-' . Str::uuid() . '.' . $file->getClientOriginalExtension();
-            $file->storeAs('', $filename, 'brands');
-            $validatedData['logo'] = $filename;
-        }
+        // Upload the logo using the UploadFileTrait
+        $validatedData['logo'] = $this->uploadFile($request, 'logo', null, 'brands');
 
         // Create the brand
         Brand::create($validatedData);
@@ -80,17 +80,9 @@ class BrandController extends Controller
         $validatedData['slug'] = Str::slug($request->name);
         $old_logo = $brand->logo;
 
-        if ($request->hasFile('logo')) {
-            $file = $request->file('logo');
-            $filename = Str::slug($request->name) . '-' . Str::uuid() . '.' . $file->getClientOriginalExtension();
-            $file->storeAs('', $filename, 'brands');
-            $validatedData['logo'] = $filename;
+        // Upload the new logo using the UploadFileTrait
+        $validatedData['logo'] = $this->uploadFile($request, 'logo', $old_logo, 'brands');
 
-            // Delete the old logo if it exists
-            if ($old_logo) {
-                Storage::disk('brands')->delete($old_logo);
-            }
-        }
         $brand->update($validatedData);
         return to_route('brands.index')
             ->with('success', 'Brand updated successfully!');
@@ -105,10 +97,11 @@ class BrandController extends Controller
         try {
             $brand = Brand::findOrFail($id);
 
-            $logo = $brand->logo;
-            if ($logo) {
-                Storage::disk('brands')->delete($logo);
+            // Delete the brand's logo if it exists
+            if ($brand->logo) {
+                $this->deleteFile($brand->logo, 'brands');
             }
+
             $brand->delete();
 
         } catch (\Exception $e) {

@@ -39,7 +39,7 @@
                             <!-- Logo -->
                             <td>
                                 @if($brand->logo)
-                                    <img src="{{ asset('brands/' . $brand->logo) }}"
+                                    <img src="{{ asset('uploads/brands/' . $brand->logo) }}"
                                          alt="{{ $brand->name }}"
                                          class="rounded"
                                          style="width: 40px; height: 40px; object-fit: cover;">

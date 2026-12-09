@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\BrandController;
+use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -39,7 +40,7 @@ Route::controller(DashboardController::class)
 
 /* ========== Protected Routes  ========== */
 
-Route::middleware(['auth:web', 'verified', 'role:admin'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
 
 
     // Dashboard Route
@@ -55,8 +56,10 @@ Route::middleware(['auth:web', 'verified', 'role:admin'])->group(function () {
         Route::get('/edit-brand/{id}', 'edit')->name('edit');
         Route::put('/edit-brand/{id}', 'update')->name('update');
         Route::delete('/delete-brand/{id}', 'destroy')->name('destroy');
-
     });
+
+    // Products Routes
+    Route::resource('products', ProductController::class);
 });
 
 

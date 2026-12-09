@@ -62,25 +62,20 @@
         <!-- Layouts -->
 
         {{-- Brands --}}
-        <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Brands</span>
-        </li>
         <li class="menu-item">
             <a href="{{ route('brands.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-brand-google"></i>
                 <div data-i18n="Brands">{{ __('Brands') }}</div>
             </a>
         </li>
-        {{-- Brands --}}
-        <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Pages</span>
-        </li>
+        {{-- Products --}}
         <li class="menu-item">
-            <a href="app-chat.html" class="menu-link">
-                <i class="menu-icon tf-icons ti ti-messages"></i>
-                <div data-i18n="Chat">Chat</div>
+            <a href="{{ route('products.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons ti ti-brand-google"></i>
+                <div data-i18n="Products">{{ __('Products') }}</div>
             </a>
         </li>
+
         <li class="menu-item">
             <a href="app-calendar.html" class="menu-link">
                 <i class="menu-icon tf-icons ti ti-calendar"></i>

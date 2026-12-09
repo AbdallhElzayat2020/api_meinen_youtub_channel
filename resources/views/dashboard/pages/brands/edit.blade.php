@@ -84,7 +84,7 @@
 
                                         <div class="col-md-6 mb-3">
                                             <label class="form-label d-block">Current Logo</label>
-                                            <img src="{{ asset('brands/' . $brand->logo) }}" alt="Brand Logo" class="img-thumbnail" width="100">
+                                            <img src="{{ asset('uploads/brands/' . $brand->logo) }}" alt="Brand Logo" class="img-thumbnail" width="100">
                                         </div>
 
                                         <div class="col-md-6 mb-3">

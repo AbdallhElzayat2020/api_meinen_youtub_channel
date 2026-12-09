@@ -46,17 +46,18 @@ return [
             'throw' => false,
             'report' => false,
         ],
-        'categories' => [
+        'products' => [
             'driver' => 'local',
-            'root' => public_path('categories'),
-            'url' => env('APP_URL') . '/categories',
+            'root' => public_path('uploads/products'),
+            'url' => env('APP_URL') . '/uploads/products',
             'visibility' => 'public',
             'throw' => false,
+            'report' => false,
         ],
         'brands' => [
             'driver' => 'local',
-            'root' => public_path('brands'),
-            'url' => env('APP_URL') . '/brands',
+            'root' => public_path('uploads/brands'),
+            'url' => env('APP_URL') . '/uploads/brands',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
