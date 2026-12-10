@@ -7,6 +7,7 @@ use App\Http\Requests\Product\CreateProductRequest;
 use App\Http\Requests\Product\UpdateProductRequest;
 use App\Models\Brand;
 use App\Models\Product;
+use App\Repositories\ProductRepository;
 use App\Traits\UploadFileTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -15,12 +16,17 @@ class ProductController extends Controller
 {
     use UploadFileTrait;
 
+    public function __construct(public ProductRepository $productRepository)
+    {
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $products = Product::paginate(10);
+        $products = $this->productRepository->getProducts();
+
         return view('dashboard.pages.products.index', compact('products'));
     }
 
@@ -29,7 +35,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        $brands = Brand::active()->get();
+        $brands = $this->productRepository->create();
         return view('dashboard.pages.products.create', compact('brands'));
     }
 
@@ -38,13 +44,13 @@ class ProductController extends Controller
      */
     public function store(CreateProductRequest $request)
     {
-        $data         = $request->validated();
+        $data = $request->validated();
         $data['slug'] = Str::slug($data['name']);
 
         // upload file from UploadFileTrait
         $data['logo'] = $this->uploadFile($request, 'logo', null, 'products');
 
-        Product::create($data);
+        $this->productRepository->store($data);
         return redirect()->route('products.index')
             ->with('success', 'Product created successfully.');
     }
@@ -55,11 +61,11 @@ class ProductController extends Controller
     public function show($id)
     {
         $product = Product::findOrFail($id);
-        $brand   = $product->where('id', $product->brand_id)->first();
+        $brand = $product->where('id', $product->brand_id)->first();
 
         return response()->json([
             'product' => $product,
-            'brand'   => $brand,
+            'brand' => $brand,
         ]);
         //return view('dashboard.pages.products.show', compact('product', 'brand'));
     }
@@ -69,8 +75,8 @@ class ProductController extends Controller
      */
     public function edit($id)
     {
-        $brands   = Brand::active()->get();
-        $product  = Product::findOrFail($id);
+        $brands = Brand::active()->get();
+        $product = Product::findOrFail($id);
         return view('dashboard.pages.products.edit', compact('product', 'brands'));
     }
 
@@ -79,9 +85,9 @@ class ProductController extends Controller
      */
     public function update(UpdateProductRequest $request, $id)
     {
-        $data         = $request->validated();
-        $product      = Product::findOrFail($id);
-        $oldFile      = $product->logo;
+        $data = $request->validated();
+        $product = Product::findOrFail($id);
+        $oldFile = $product->logo;
         $data['slug'] = Str::slug($data['name']);
 
         // upload file from UploadFileTrait

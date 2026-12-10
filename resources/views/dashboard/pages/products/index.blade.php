@@ -24,6 +24,7 @@
                         <th>ID</th>
                         <th>Logo</th>
                         <th>Name</th>
+                        <th>Slug</th>
                         <th>Brand Name</th>
                         <th>Status</th>
                         <th>Featured</th>
@@ -56,6 +57,11 @@
                             <!-- Slug -->
                             <td>
                                 <span class="text-muted">{{ $product->slug }}</span>
+                            </td>
+
+                            <!-- Brand Name -->
+                            <td>
+                                <span class="text-muted">{{ $product->brand->name }}</span>
                             </td>
 
                             <!-- Status -->
@@ -113,6 +119,8 @@
                     @endforelse
                     </tbody>
                 </table>
+
+                {{ $products->links() }}
             </div>
         </div>
     </div>

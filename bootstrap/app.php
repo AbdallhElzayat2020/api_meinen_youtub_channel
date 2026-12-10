@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
         then: function () {
             Route::middleware('api')
-                ->prefix('api/v1/admin/')
+                ->prefix('api/v1')
                 ->name('admin.')
                 ->group(base_path('routes/admin.php'));
         },

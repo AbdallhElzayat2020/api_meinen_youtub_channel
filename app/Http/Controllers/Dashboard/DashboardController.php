@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Mail\AdminForgetPassword;
 use App\Models\Brand;
+use App\Models\Product;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -23,7 +24,8 @@ class DashboardController extends Controller
     public function dashboard()
     {
         $brandsCount = Brand::active()->count();
-        return view('dashboard', compact('brandsCount'));
+        $productsCount = Product::active()->count();
+        return view('dashboard', compact('brandsCount', 'productsCount'));
 
     }
 
@@ -34,8 +36,6 @@ class DashboardController extends Controller
 
     public function handleLogin(Request $request): RedirectResponse
     {
-
-
         $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'min:8'],
@@ -65,8 +65,6 @@ class DashboardController extends Controller
 
     public function handleForgetPassword(Request $request): RedirectResponse
     {
-
-
         $request->validate([
             'email' => ['required', 'email'],
         ]);

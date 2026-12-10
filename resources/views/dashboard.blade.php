@@ -40,9 +40,6 @@
                             <h3 class="mb-1">{{ $brandsCount ?? 0 }}</h3>
                             <p class="mb-0 text-muted">Total Brands</p>
                         </div>
-                        <small class="text-success fw-semibold">
-                            <i class="ti ti-chevron-up"></i> Active Brands
-                        </small>
                     </div>
                 </div>
             </div>
@@ -59,10 +56,9 @@
                             </div>
                         </div>
                         <div class="mt-3">
-                            <h3 class="mb-1">0</h3>
+                            <h3 class="mb-1">{{$productsCount}}</h3>
                             <p class="mb-0 text-muted">Total Products</p>
                         </div>
-                        <small class="text-muted">Coming soon...</small>
                     </div>
                 </div>
             </div>
@@ -82,7 +78,6 @@
                             <h3 class="mb-1">0</h3>
                             <p class="mb-0 text-muted">Total Users</p>
                         </div>
-                        <small class="text-muted">Coming soon...</small>
                     </div>
                 </div>
             </div>
@@ -102,29 +97,12 @@
                             <h3 class="mb-1">$0.00</h3>
                             <p class="mb-0 text-muted">Total Revenue</p>
                         </div>
-                        <small class="text-muted">Coming soon...</small>
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <!-- Charts / Tables Section (Empty Placeholder for future) -->
-        <div class="row mt-2">
-            <div class="col-12">
-                <div class="card">
-                    <div class="card-header">
-                        <h5 class="card-title mb-0">Recent Activity</h5>
-                    </div>
-                    <div class="card-body text-center py-5">
-                        <div class="text-muted">
-                            <i class="ti ti-chart-line ti-xl mb-3"></i>
-                            <p class="mb-0">Charts and tables will go here...</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     </div>
 @endsection

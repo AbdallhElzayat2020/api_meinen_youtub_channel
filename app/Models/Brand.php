@@ -23,6 +23,12 @@ class Brand extends Model
         return $query->where('status', 'inactive');
     }
 
+    #[Scope]
+    protected function isFeatured(Builder $query): Builder
+    {
+        return $query->where('is_featured', 'yes');
+    }
+
     /*
      * Get the products for the brand.
      */

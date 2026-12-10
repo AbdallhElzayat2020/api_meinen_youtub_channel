@@ -1,16 +1,26 @@
 <?php
 
-use App\Http\Controllers\Api\Admin\SettingController;
 use App\Http\Controllers\Api\Auth\AuthController;
+use App\Http\Controllers\Api\ProductController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\DashboardController;
 
 /* ========= Public Auth Routes ========= */
-// Route::prefix('auth')->group(function () {
-//
-//
-//    Route::post('/login', [AuthController::class, 'login'])->name('login');
-//
-// });
+
+
+Route::controller(DashboardController::class)->group(function () {
+
+// show products in homePage
+    Route::get('/all-products', 'index')->name('products.index');
+    Route::get('/all-brands', 'all_brands')->name('all-brands.index');
+
+    Route::get('/brand/{brand_slug}', 'get_brand')->name('brand.show');
+
+    Route::get('product-brand/{brand_slug}', 'show_products_by_brand')->name('product.brand.show');
+
+    Route::get('product/{slug}', 'show_product')->name('product.show');
+});
+
 
 /* ========= Authenticated Auth Routes ========= */
 
@@ -22,3 +32,15 @@ use Illuminate\Support\Facades\Route;
 //    return response()->json(['message' => 'User route is working!']);
 //
 // });
+
+Route::middleware(['auth:sanctum', 'role:admin'])->group(function () {
+
+//    Route::apiResource('products', ProductController::class);
+
+
+});
+
+
+Route::get('/user', function () {
+    return response()->json(['message' => 'User route is working!']);
+});

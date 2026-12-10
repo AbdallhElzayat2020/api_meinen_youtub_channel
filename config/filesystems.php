@@ -46,6 +46,7 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
         'products' => [
             'driver' => 'local',
             'root' => public_path('uploads/products'),
@@ -54,6 +55,7 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
         'brands' => [
             'driver' => 'local',
             'root' => public_path('uploads/brands'),

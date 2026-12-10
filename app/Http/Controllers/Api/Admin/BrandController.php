@@ -3,22 +3,30 @@
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Helpers\ApiResponse;
+use App\Http\Resources\BrandResource;
 use App\Http\Resources\CategoryResource;
-use App\Models\Category;
+use App\Models\Brand;
 use Illuminate\Http\Request;
 
-class CategoryController extends Controller
+class BrandController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $categories = Category::latest()->get();
+        $brands = Brand::latest()->paginate();
 
-        return response()->json([
-            'categories' => CategoryResource::collection($categories),
-        ], 200);
+        if (!$brands) {
+            return ApiResponse::sendResponse(404, 'No brands found', []);
+        }
+
+        return ApiResponse::sendResponse(200, 'Brands retrieved successfully', BrandResource::collection($brands));
+
+        // if return single brand
+//        $brand = Brand::first();
+//        return ApiResponse::sendResponse(200, 'Brands retrieved successfully', new BrandResource($brand));
     }
 
     /**
