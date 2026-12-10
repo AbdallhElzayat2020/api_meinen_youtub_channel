@@ -23,6 +23,8 @@ class ProductResource extends JsonResource
             'status' => $this->status,
             'logo' => asset('uploads/products/' . $this->logo),
             'brand_name' => $this->brand->name,
+            'meta_title' => $this->meta_title,
+            'meta_description' => $this->meta_description,
             'created_at' => $this->created_at->toDateTimeString(),
         ];
     }

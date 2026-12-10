@@ -23,6 +23,9 @@ class BrandResource extends JsonResource
             'brand_image' => asset('uploads/brands/' . $this->logo),
             'is_featured' => $this->is_featured,
             'status' => $this->status,
+            'meta_title' => $this->meta_title,
+            'meta_description' => $this->meta_description,
+            'description' => $this->description,
             'created_at' => $this->created_at,
         ];
     }

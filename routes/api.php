@@ -11,7 +11,7 @@ use App\Http\Controllers\Api\DashboardController;
 Route::controller(DashboardController::class)->group(function () {
 
 // show products in homePage
-    Route::get('/all-products', 'index')->name('products.index');
+    Route::get('/all-products', 'index')->name('all-products.index');
     Route::get('/all-brands', 'all_brands')->name('all-brands.index');
 
     Route::get('/brand/{brand_slug}', 'get_brand')->name('brand.show');
