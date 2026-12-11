@@ -15,7 +15,7 @@ return new class extends Migration {
             $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade');
             $table->string('name', 255);
             $table->string('slug', 255)->unique();
-            $table->text('description')->nullable();
+            $table->longText('description')->nullable();
             $table->decimal('price', 10, 2);
             $table->string('logo', 255)->nullable();
             $table->enum('is_featured', ['yes', 'no'])->default('no');

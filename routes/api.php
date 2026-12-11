@@ -8,6 +8,13 @@ use App\Http\Controllers\Api\DashboardController;
 /* ========= Public Auth Routes ========= */
 
 
+Route::controller(AuthController::class)->group(function () {
+
+    Route::post('register', 'register')->name('register');
+    Route::post('login', 'login')->name('login');
+
+});
+
 Route::controller(DashboardController::class)->group(function () {
 
 // show products in homePage
@@ -19,6 +26,8 @@ Route::controller(DashboardController::class)->group(function () {
     Route::get('product-brand/{brand_slug}', 'show_products_by_brand')->name('product.brand.show');
 
     Route::get('product/{slug}', 'show_product')->name('product.show');
+
+    Route::get('search-filter/{filter}', 'filter_products')->name('product.filter');
 });
 
 

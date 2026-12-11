@@ -26,13 +26,12 @@ class DashboardController extends Controller
         $brandsCount = Brand::active()->count();
         $productsCount = Product::active()->count();
         return view('dashboard', compact('brandsCount', 'productsCount'));
-
-    }
+    } // End Method
 
     public function showLoginForm()
     {
         return view('auth.login');
-    }
+    } // End Method
 
     public function handleLogin(Request $request): RedirectResponse
     {
@@ -61,7 +60,7 @@ class DashboardController extends Controller
     public function showForgetForm()
     {
         return view('auth.forgot-password');
-    }
+    } // End Method
 
     public function handleForgetPassword(Request $request): RedirectResponse
     {
@@ -73,7 +72,7 @@ class DashboardController extends Controller
             return back()->withErrors([
                 'email' => 'User not found or not an admin.',
             ])->onlyInput('email');
-        }
+        } // End Method
 
         DB::table('password_reset_tokens')->where('email', $request->email)->delete();
 
@@ -158,5 +157,5 @@ class DashboardController extends Controller
             return null;
         }
         return $record;
-    }
+    }// End Method
 }

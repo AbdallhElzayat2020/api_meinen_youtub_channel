@@ -69,4 +69,11 @@ class DashboardController extends Controller
 
         return ApiResponse::sendResponse(200, 'Brand retrieved successfully', new BrandResource($brand));
     }
+
+    public function filter_products(Request $request)
+    {
+
+
+
+    } // End Method
 }
