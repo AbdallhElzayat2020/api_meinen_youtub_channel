@@ -3,7 +3,6 @@
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\FavoriteController;
-use App\Http\Controllers\Api\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\DashboardController;
 
@@ -31,8 +30,8 @@ Route::controller(DashboardController::class)->group(function () {
     Route::get('product/{slug}', 'show_product')->name('product.show');
 
     Route::get('search-filter/{filter}', 'filter_products')->name('product.filter');
-
 });
+
 
 Route::middleware(['auth:sanctum'])->group(function () {
 
@@ -48,6 +47,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::delete('remove-from-cart/{product_id}', 'remove_from_cart')->name('cart.remove');
         Route::delete('clear-cart', 'clear_cart')->name('cart.clear');
     });
+
+
 });
 
 

@@ -58,6 +58,7 @@ class CartController extends Controller
                 return ApiResponse::sendResponse(422, 'Quantity exceeds the maximum of 99', []);
             }
 
+            // Check if the product has a stock limit and if the new quantity exceeds it
             if (isset($product->stock) && $newQuantity > $product->stock) {
                 return ApiResponse::sendResponse(409, 'Insufficient stock', []);
             }
