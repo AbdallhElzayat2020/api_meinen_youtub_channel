@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Auth\AuthController;
+use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\ProductController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\DashboardController;
@@ -19,6 +20,7 @@ Route::controller(DashboardController::class)->group(function () {
 
 // show products in homePage
     Route::get('/all-products', 'index')->name('all-products.index');
+    // show all brands
     Route::get('/all-brands', 'all_brands')->name('all-brands.index');
 
     Route::get('/brand/{brand_slug}', 'get_brand')->name('brand.show');
@@ -28,6 +30,17 @@ Route::controller(DashboardController::class)->group(function () {
     Route::get('product/{slug}', 'show_product')->name('product.show');
 
     Route::get('search-filter/{filter}', 'filter_products')->name('product.filter');
+
+});
+
+Route::middleware(['auth:sanctum'])->group(function () {
+
+    Route::controller(FavoriteController::class)->group(function () {
+        Route::get('favorite-products', 'favorite_products')->name('favorite.products');
+        Route::post('add-favourite/{product_id}', 'add_favorite')->name('add.favorite');
+        Route::delete('remove-favourite/{product_id}', 'remove_favorite')->name('remove.favorite');
+    });
+
 });
 
 
