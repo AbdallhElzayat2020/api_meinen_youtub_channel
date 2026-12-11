@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
     'slug',
     'description',
     'price',
+    'stock',
     'logo',
     'is_featured',
     'status',

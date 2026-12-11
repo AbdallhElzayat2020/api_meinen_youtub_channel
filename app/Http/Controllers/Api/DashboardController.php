@@ -69,28 +69,4 @@ class DashboardController extends Controller
 
         return ApiResponse::sendResponse(200, 'Brand retrieved successfully', new BrandResource($brand));
     }
-
-    public function add_favorite($product_id)
-    {
-        $product = Product::active()->whereSlug($product_id)->first();
-
-        if (!$product) {
-            return ApiResponse::sendResponse(404, 'Product not found', []);
-        }
-        $user = auth()->user();
-
-        if (!$user) {
-            return ApiResponse::sendResponse(401, 'Unauthorized', []);
-        }
-
-        $already_added = $user->favoriteProducts()->where('product_id', $product->id)->exists();
-        if ($already_added) {
-            return ApiResponse::sendResponse(400, 'Product already added to favorites', []);
-        }
-
-        $user->favoriteProducts()->attach($product->id);
-
-        return ApiResponse::sendResponse(200, 'Product added to favorites', []);
-
-    } // End Method
 }

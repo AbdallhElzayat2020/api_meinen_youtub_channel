@@ -80,6 +80,26 @@
                                     </div>
                                 </div>
 
+                                {{-- Product Stock --}}
+                                <div class="col-md-6 mb-3">
+                                    <label for="product-stock" class="form-label">
+                                        Stock <span class="text-danger">*</span>
+                                    </label>
+                                    <input
+                                        type="number"
+                                        class="form-control @error('stock') is-invalid @enderror"
+                                        id="product-stock"
+                                        name="stock"
+                                        value="{{ old('stock') }}"
+                                        placeholder="0"
+                                        min="0"
+                                        required
+                                    >
+                                    @error('stock')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
                                 {{-- Product Logo --}}
                                 <div class="col-md-6 mb-3">
                                     <label for="product-logo" class="form-label">
@@ -105,7 +125,7 @@
 
 
                                 {{-- Product Brand --}}
-                                <div class="col-md-12 mb-3">
+                                <div class="col-md-6 mb-3">
                                     <label for="brand-id" class="form-label">
                                         Brand <span class="text-danger">*</span>
                                     </label>

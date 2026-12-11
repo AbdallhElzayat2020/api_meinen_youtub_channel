@@ -17,6 +17,7 @@ class CreateProductRequest extends FormRequest
         return [
             'brand_id' => ['required', 'exists:brands,id'],
             'name' => ['required', 'max:255', 'string', 'unique:products,name'],
+            'stock' => ['required', 'integer', 'min:0'],
             'slug' => ['nullable', 'max:255', 'string', 'unique:products,slug'],
             'description' => ['nullable', 'max:1000', 'string'],
             'price' => ['required', 'min:1'],

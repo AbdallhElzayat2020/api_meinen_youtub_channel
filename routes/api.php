@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Auth\AuthController;
+use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\FavoriteController;
 use App\Http\Controllers\Api\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,12 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::delete('remove-favourite/{product_id}', 'remove_favorite')->name('remove.favorite');
     });
 
+    Route::controller(CartController::class)->group(function () {
+        Route::get('cart-products', 'cart_products')->name('cart.products');
+        Route::post('add-to-cart/{product_id}', 'add_to_cart')->name('add.to.cart');
+        Route::delete('remove-from-cart/{product_id}', 'remove_from_cart')->name('cart.remove');
+        Route::delete('clear-cart', 'clear_cart')->name('cart.clear');
+    });
 });
 
 

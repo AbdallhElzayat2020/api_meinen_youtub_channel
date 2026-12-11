@@ -21,6 +21,7 @@ class ProductResource extends JsonResource
             'slug' => $this->slug,
             'description' => $this->description,
             'status' => $this->status,
+            'stock' => $this->stock,
             'logo' => asset('uploads/products/' . $this->logo),
             'brand_name' => $this->brand->name,
             'meta_title' => $this->meta_title,

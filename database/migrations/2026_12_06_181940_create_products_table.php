@@ -17,6 +17,7 @@ return new class extends Migration {
             $table->string('slug', 255)->unique();
             $table->longText('description')->nullable();
             $table->decimal('price', 10, 2);
+            $table->string('stock', 255)->default(0);
             $table->string('logo', 255)->nullable();
             $table->enum('is_featured', ['yes', 'no'])->default('no');
             $table->enum('status', ['active', 'inactive'])->default('active');

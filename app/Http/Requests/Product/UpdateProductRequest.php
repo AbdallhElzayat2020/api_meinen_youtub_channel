@@ -13,6 +13,7 @@ class UpdateProductRequest extends FormRequest
             'name' => ['required', 'max:255', 'string', 'unique:products,name,' . $this->product],
             'slug' => ['nullable', 'max:255', 'string', 'unique:products,slug,' . $this->product],
             'description' => ['nullable'],
+            'stock' => ['required', 'integer', 'min:0'],
             'price' => ['required', 'decimal:2'],
             'logo' => ['nullable'],
             'is_featured' => ['required'],
