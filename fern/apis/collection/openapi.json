@@ -1,0 +1,1152 @@
+{
+  "info": {
+    "title": "apis_L",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "auth"
+    },
+    {
+      "name": "Categories"
+    },
+    {
+      "name": "Settings"
+    },
+    {
+      "name": "brands"
+    },
+    {
+      "name": "products"
+    },
+    {
+      "name": "Favorite & Wischlist"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "filter_search",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "get",
+        "x-fern-sdk-group-name": [
+          "products"
+        ],
+        "x-fern-sdk-method-name": "filter_search"
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "login",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postLogin",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "auth"
+        ],
+        "x-fern-sdk-method-name": "login"
+      }
+    },
+    "/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "register",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "user",
+                    "token"
+                  ],
+                  "properties": {
+                    "user": {
+                      "type": "object",
+                      "required": [
+                        "user_name",
+                        "email",
+                        "created_at"
+                      ],
+                      "properties": {
+                        "email": {
+                          "type": "string",
+                          "format": "email"
+                        },
+                        "user_name": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "token": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "register": {
+                    "value": {
+                      "user": {
+                        "email": "user@gmail.com",
+                        "user_name": "Abdo",
+                        "created_at": "2026-12-11 07:09:12"
+                      },
+                      "token": "2|fSkYZCXR1PKU4yHoUEUiBtr8SMmX33S7zIPUblps94e692e2",
+                      "message": "User registered successfully"
+                    },
+                    "summary": "register"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5, max=100"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "PHP/8.5.1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache, private"
+              },
+              "phpdebugbar-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "01M9HR2QQYP5Z4M7M72W32WBPK"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postRegister",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "email",
+                  "password",
+                  "password_confirmation"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "password_confirmation": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "auth"
+        ],
+        "x-fern-sdk-method-name": "register"
+      }
+    },
+    "/brand/Mac": {
+      "get": {
+        "tags": [
+          "brands"
+        ],
+        "summary": "get_brand_by_slug",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getBrandMac",
+        "x-fern-sdk-group-name": [
+          "brands"
+        ],
+        "x-fern-sdk-method-name": "get_brand_by_slug"
+      }
+    },
+    "/all-brands": {
+      "get": {
+        "tags": [
+          "brands"
+        ],
+        "summary": "get_all_brands",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "slug",
+                          "brand_image"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "brand_image": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "get_all_brands": {
+                    "value": {
+                      "data": [
+                        {
+                          "id": 6,
+                          "name": "apple",
+                          "slug": "apple",
+                          "brand_image": "http://api.test/uploads/brands/2cc918de-23e1-4e00-ae80-13452fbe3d4d.jpg"
+                        }
+                      ],
+                      "status": 200,
+                      "message": "Brands retrieved successfully"
+                    },
+                    "summary": "get_all_brands"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5, max=100"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "PHP/8.5.1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache, private"
+              },
+              "phpdebugbar-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "01M9H0EQ34BDSD1XTVSEVA7VFX"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "getAll-brands",
+        "x-fern-sdk-group-name": [
+          "brands"
+        ],
+        "x-fern-sdk-method-name": "get_all_brands"
+      }
+    },
+    "/all-products": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "get_all_products",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "slug",
+                          "description",
+                          "status",
+                          "logo",
+                          "brand_name",
+                          "created_at"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "logo": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "brand_name": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "get_all_products": {
+                    "value": {
+                      "data": [
+                        {
+                          "id": 3,
+                          "logo": "http://api.test/uploads/products/1b8dcafc-c154-47bf-ab3c-4ccc49b0d4cd.png",
+                          "name": "aaaaaaaaaaaaaaaaaaaa",
+                          "slug": "aaaaaaaaaaaaaaaaaaaa",
+                          "status": "active",
+                          "brand_name": "apple",
+                          "created_at": "2026-12-06 22:01:10",
+                          "description": "Description"
+                        },
+                        {
+                          "id": 5,
+                          "logo": "http://api.test/uploads/products/1d24aa57-01a7-4fad-8dfa-5bb9a973a1f6.jpg",
+                          "name": "Test Product",
+                          "slug": "test-product",
+                          "status": "active",
+                          "brand_name": "apple",
+                          "created_at": "2026-12-09 16:12:59",
+                          "description": null
+                        },
+                        {
+                          "id": 6,
+                          "logo": "http://api.test/uploads/products/8cd9d322-1bda-43e8-8f18-e3212bc60208.png",
+                          "name": "Test Product-2",
+                          "slug": "test-product-2",
+                          "status": "active",
+                          "brand_name": "apple",
+                          "created_at": "2026-12-10 22:56:55",
+                          "description": "Test Description"
+                        }
+                      ],
+                      "status": 200,
+                      "message": "Products retrieved successfully"
+                    },
+                    "summary": "get_all_products"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5, max=100"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "PHP/8.5.1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache, private"
+              },
+              "phpdebugbar-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "01M9GZQKPN41Y549TE9FZRDE1X"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "getAll-products",
+        "x-fern-sdk-group-name": [
+          "products"
+        ],
+        "x-fern-sdk-method-name": "get_all_products"
+      }
+    },
+    "/settings-all": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "get-all-settings",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getSettings-all",
+        "x-fern-sdk-group-name": [
+          "Settings"
+        ],
+        "x-fern-sdk-method-name": "get-all-settings"
+      }
+    },
+    "/add-favourite/7": {
+      "post": {
+        "tags": [
+          "Favorite & Wischlist"
+        ],
+        "summary": "add_to_favourite",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "add_to_favourite": {
+                    "value": {
+                      "data": [],
+                      "status": 201,
+                      "message": "Product added to favorites successfully"
+                    },
+                    "summary": "add_to_favourite"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5, max=100"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "PHP/8.5.1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache, private"
+              },
+              "phpdebugbar-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "01M9HY6J7GVGGGB4XNJM4R9VVT"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postAdd-favourite7",
+        "x-fern-sdk-group-name": [
+          "Favorite & Wischlist"
+        ],
+        "x-fern-sdk-method-name": "add_to_favourite"
+      }
+    },
+    "/favorite-products": {
+      "get": {
+        "tags": [
+          "Favorite & Wischlist"
+        ],
+        "summary": "favorite-products",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "slug",
+                          "description",
+                          "status",
+                          "logo",
+                          "brand_name",
+                          "meta_title",
+                          "meta_description",
+                          "created_at"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "logo": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "brand_name": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "meta_title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "meta_description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "favorite-products": {
+                    "value": {
+                      "data": [
+                        {
+                          "id": 6,
+                          "logo": "http://api.test/uploads/products/8cd9d322-1bda-43e8-8f18-e3212bc60208.png",
+                          "name": "Test Product-2",
+                          "slug": "test-product-2",
+                          "status": "active",
+                          "brand_name": "apple",
+                          "created_at": "2026-12-10 22:56:55",
+                          "meta_title": "test Meta Title",
+                          "description": "Test Description",
+                          "meta_description": "test Meta Description"
+                        },
+                        {
+                          "id": 5,
+                          "logo": "http://api.test/uploads/products/1d24aa57-01a7-4fad-8dfa-5bb9a973a1f6.jpg",
+                          "name": "Test Product",
+                          "slug": "test-product",
+                          "status": "active",
+                          "brand_name": "apple",
+                          "created_at": "2026-12-09 16:12:59",
+                          "meta_title": null,
+                          "description": null,
+                          "meta_description": null
+                        },
+                        {
+                          "id": 3,
+                          "logo": "http://api.test/uploads/products/1b8dcafc-c154-47bf-ab3c-4ccc49b0d4cd.png",
+                          "name": "aaaaaaaaaaaaaaaaaaaa",
+                          "slug": "aaaaaaaaaaaaaaaaaaaa",
+                          "status": "active",
+                          "brand_name": "Mac",
+                          "created_at": "2026-12-06 22:01:10",
+                          "meta_title": "aaaaaaaaaaaaaaaaa",
+                          "description": "Description",
+                          "meta_description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                        }
+                      ],
+                      "status": 200,
+                      "message": "Favorite products retrieved successfully"
+                    },
+                    "summary": "favorite-products"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5, max=100"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "PHP/8.5.1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache, private"
+              },
+              "phpdebugbar-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "01M9HY6XXD7NVM123N7TYBE5N6"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "getFavorite-products",
+        "x-fern-sdk-group-name": [
+          "Favorite & Wischlist"
+        ],
+        "x-fern-sdk-method-name": "favorite-products"
+      }
+    },
+    "/product-brand/Mac": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "get_products_by_brand",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "slug",
+                          "status",
+                          "logo",
+                          "brand_name",
+                          "created_at"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "logo": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "slug": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "brand_name": {
+                            "type": "string"
+                          },
+                          "created_at": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": [
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "get_products_by_brand": {
+                    "value": {
+                      "data": [
+                        {
+                          "id": 5,
+                          "logo": "http://api.test/uploads/products/1d24aa57-01a7-4fad-8dfa-5bb9a973a1f6.jpg",
+                          "name": "Test Product",
+                          "slug": "test-product",
+                          "status": "active",
+                          "brand_name": "apple",
+                          "created_at": "2026-12-09 16:12:59",
+                          "description": null
+                        },
+                        {
+                          "id": 6,
+                          "logo": "http://api.test/uploads/products/8cd9d322-1bda-43e8-8f18-e3212bc60208.png",
+                          "name": "Test Product-2",
+                          "slug": "test-product-2",
+                          "status": "active",
+                          "brand_name": "apple",
+                          "created_at": "2026-12-10 22:56:55",
+                          "description": "Test Description"
+                        }
+                      ],
+                      "status": 200,
+                      "message": "Products retrieved successfully"
+                    },
+                    "summary": "get_products_by_brand"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5, max=100"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "PHP/8.5.1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache, private"
+              },
+              "phpdebugbar-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "01M9H12HDPA98RFV427CWWN61S"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "getProduct-brandMac",
+        "x-fern-sdk-group-name": [
+          "products"
+        ],
+        "x-fern-sdk-method-name": "get_products_by_brand"
+      }
+    },
+    "/remove-favourite/7": {
+      "delete": {
+        "tags": [
+          "Favorite & Wischlist"
+        ],
+        "summary": "remove-favourite",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "deleteRemove-favourite7",
+        "x-fern-sdk-group-name": [
+          "Favorite & Wischlist"
+        ],
+        "x-fern-sdk-method-name": "remove-favourite"
+      }
+    },
+    "/admin/all-categories": {
+      "get": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "Categories",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "getAdminAll-categories",
+        "requestBody": {
+          "content": {
+            "application/json": {}
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Categories"
+        ],
+        "x-fern-sdk-method-name": "Categories"
+      }
+    },
+    "/product/aaaaaaaaaaaaaaaaaaaa": {
+      "get": {
+        "tags": [
+          "products"
+        ],
+        "summary": "get_product_by_slug",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "name",
+                        "slug",
+                        "description",
+                        "status",
+                        "logo",
+                        "brand_name",
+                        "created_at"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "integer"
+                        },
+                        "logo": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "brand_name": {
+                          "type": "string"
+                        },
+                        "created_at": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "status": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "get_product_by_slug": {
+                    "value": {
+                      "data": {
+                        "id": 3,
+                        "logo": "http://api.test/uploads/products/1b8dcafc-c154-47bf-ab3c-4ccc49b0d4cd.png",
+                        "name": "aaaaaaaaaaaaaaaaaaaa",
+                        "slug": "aaaaaaaaaaaaaaaaaaaa",
+                        "status": "active",
+                        "brand_name": "apple",
+                        "created_at": "2026-12-06 22:01:10",
+                        "description": "Description"
+                      },
+                      "status": 200,
+                      "message": "Product retrieved successfully"
+                    },
+                    "summary": "get_product_by_slug"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5, max=100"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "PHP/8.5.1"
+              },
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-cache, private"
+              },
+              "phpdebugbar-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "01M9H0JN0B62ZVQVBCH2H69TK4"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "getProductAaaaaaaaaaaaaaaaaaaa",
+        "x-fern-sdk-group-name": [
+          "products"
+        ],
+        "x-fern-sdk-method-name": "get_product_by_slug"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "https://login"
+    },
+    {
+      "url": "https://register"
+    },
+    {
+      "url": "https://admin"
+    },
+    {
+      "url": "https://settings-all"
+    },
+    {
+      "url": "https://all-brands"
+    },
+    {
+      "url": "https://brand"
+    },
+    {
+      "url": "https://all-products"
+    },
+    {
+      "url": "https://product"
+    },
+    {
+      "url": "https://product-brand"
+    },
+    {
+      "url": "https://add-favourite"
+    },
+    {
+      "url": "https://favorite-products"
+    },
+    {
+      "url": "https://remove-favourite"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
